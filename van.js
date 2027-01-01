@@ -133,9 +133,9 @@ function soTay(){
 
 /* ---- so câu trả lời gõ ---- */
 function boDau(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFC')}
-function gon(s){s=s.normalize('NFD').toLowerCase();
+function gon(s){var z=s.trim();s=s.normalize('NFD').toLowerCase();
   s=s.replace(/([ou])([\u0300\u0301\u0303\u0309\u0323])([aey])(?![a-zđ\u0300-\u036f])/g,'$1$3$2');
-  return s.normalize('NFC').replace(/[.,;:!?"“”'‘’()…\-–]/g,' ').replace(/\s+/g,' ').trim()}
+  return s.normalize('NFC').replace(/[.,;:!?"“”'‘’()…\-–]/g,' ').replace(/\s+/g,' ').trim()||z}
 function soChu(s){return(s.trim().match(/\S+/g)||[]).length}
 
 /* ---- phòng học ---- */
