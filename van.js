@@ -1,7 +1,7 @@
-/* Bộ máy học Ngữ văn. Lộ trình: lo-trinh.js. Bài học: bai/l3.js … l12.js (văn bản có ký hiệu, xem HUONG-DAN-SOAN.md). */
+/* Bộ máy học Ngữ văn. Lộ trình: lo-trinh.js. Bài học: bai/l<lớp>-<bài>.js, chỉ tải khi mở lớp đó (văn bản có ký hiệu, xem HUONG-DAN-SOAN.md). */
 (function(){
 'use strict';
-var L=window.LT,B=window.BAI||{},app=document.getElementById('app'),KEY='van.v1',st;
+var L=window.LT,CO=window.CO||{},B=window.BAI=window.BAI||{},app=document.getElementById('app'),KEY='van.v1',st;
 try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
 ['xong','on','bai','tick'].forEach(function(k){st[k]=st[k]||{}});
 function luu(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
@@ -18,7 +18,7 @@ var LOAI={'#':'note','?':'mc','&':'group','~':'order','%':'tim','_':'fill','"':'
 var cache={};
 function doc(g,u){
   var k=g+'.'+u;if(k in cache)return cache[k];
-  var t=B[g]&&B[g][u];if(!t)return cache[k]=null;
+  var t=B[g]&&B[g][u];if(!t)return null;
   var R={buoi:[],sd:[],tn:[]},cur=null,mode='';
   t.replace(/\r/g,'').trim().split(/\n\s*\n/).forEach(function(b){
     var l=b.split('\n').map(function(x){return x.trim()}).filter(Boolean),h=l[0];
@@ -66,7 +66,7 @@ function noiGiay(){var b=$('.mobai');if(b)b.onclick=function(){var d=$('.giay').
 
 /* ---- tiến độ ---- */
 function id(g,u,b){return g+'.'+u+'.'+b}
-function demXong(g,u){var R=doc(g,u),n=0;if(!R)return[0,0];R.buoi.forEach(function(x,i){if(st.xong[id(g,u,i+1)])n++});return[n,R.buoi.length]}
+function demXong(g,u){var R=CO[g]&&CO[g][u],n=0;if(!R)return[0,0];R.forEach(function(x,i){if(st.xong[id(g,u,i+1)])n++});return[n,R.length]}
 function canOn(){var t=ngay();return Object.keys(st.on).filter(function(k){return st.on[k].d<=t})}
 var HEN=[1,3,7,14,30];
 function ghiOn(k,dung){var o=st.on[k];
@@ -81,15 +81,15 @@ function thanh(ve,chu){return '<div class="w rong bar"><a href="#'+ve+'">← '+c
 var CHAN='<footer><div class="w rong">Lộ trình theo tên bài trong bộ sách Kết nối tri thức với cuộc sống. Các em cần có sách giáo khoa để đọc văn bản chính. Phần giảng, câu hỏi, văn bản luyện thêm và bài mẫu do người làm trang biên soạn; đây không phải trang của Nhà xuất bản.</div></footer>';
 function nha(){
   var n=canOn().length;
-  function khoi(t,p,a){return '<section><h2>'+t+'</h2><p class="mo">'+p+'</p><div class="lop">'+a.map(function(g){var s=[0,0];Object.keys(B[g]||{}).forEach(function(u){var d=demXong(g,u);s[0]+=d[0];s[1]+=d[1]});return '<a href="#/'+g+'"><b>Lớp '+g+'</b><span>'+mon(g)+'</span><span>'+(s[0]?'Đã học '+s[0]+'/'+s[1]+' buổi':'Chưa học')+'</span></a>'}).join('')+'</div></section>'}
+  function khoi(t,p,a){return '<section><h2>'+t+'</h2><p class="mo">'+p+'</p><div class="lop">'+a.map(function(g){var s=[0,0];Object.keys(CO[g]||{}).forEach(function(u){var d=demXong(g,u);s[0]+=d[0];s[1]+=d[1]});return '<a href="#/'+g+'"><b>Lớp '+g+'</b><span>'+mon(g)+'</span><span>'+(s[0]?'Đã học '+s[0]+'/'+s[1]+' buổi':'Chưa học')+'</span></a>'}).join('')+'</div></section>'}
   trang('<header class="to"><div class="w rong"><h1>Tự học Ngữ văn<br>lớp 3 đến lớp 12</h1><p>Theo lộ trình sách Kết nối tri thức với cuộc sống. Mỗi buổi 15–30 phút: đọc kĩ, hiểu đúng, viết được.</p></div></header><main class="w rong">'+
-  (st.cuoi&&layBuoi(st.cuoi)?'<section><h2>Học tiếp</h2><div class="hg"><a class="nut" href="#/'+st.cuoi.replace(/\./g,'/')+'">Lớp '+st.cuoi.split('.')[0]+': '+esc(layBuoi(st.cuoi).ten)+'</a>'+(n?'<a class="nut nh" href="#/on">Ôn '+n+' câu đến hạn</a>':'')+'</div></section>':'')+
+  (tenCuoi()?'<section><h2>Học tiếp</h2><div class="hg"><a class="nut" href="#/'+st.cuoi.replace(/\./g,'/')+'">Lớp '+st.cuoi.split('.')[0]+': '+esc(tenCuoi())+'</a>'+(n?'<a class="nut nh" href="#/on">Ôn '+n+' câu đến hạn</a>':'')+'</div></section>':'')+
   khoi('Tiểu học','Đọc trôi chảy, dùng từ đặt câu đúng, viết đoạn văn rõ ý.',[3,4,5])+
   khoi('Trung học cơ sở','Đọc hiểu theo thể loại, nắm tiếng Việt, viết bài văn có bố cục và dẫn chứng.',[6,7,8,9])+
   khoi('Trung học phổ thông','Phân tích, so sánh, lập luận; luyện đọc hiểu và viết với văn bản ngoài sách.',[10,11,12])+
   '<section><h2>Cách học một bài</h2><ol class="buoc"><li><span><b>Đọc sách trước.</b> Mở sách giáo khoa, đọc văn bản một lần rồi mới vào trang này.</span></li><li><span><b>Tự nghĩ, tự viết.</b> Viết câu trả lời của em trước khi bấm xem gợi ý. Viết chưa hay cũng không sao.</span></li><li><span><b>Đối chiếu.</b> So bài của em với tiêu chí và bài tham khảo, đánh dấu chỗ đã đạt và sửa chỗ còn thiếu.</span></li><li><span><b>Ôn đúng hẹn.</b> Câu làm sai tự quay lại sau 1, 3, 7, 14 và 30 ngày trong mục Ôn tập.</span></li></ol></section></main>'+CHAN);
 }
-function layBuoi(k){var p=k.split('.'),R=doc(p[0],p[1]);return R&&R.buoi[p[2]-1]}
+function tenCuoi(){if(!st.cuoi)return '';var p=st.cuoi.split('.'),R=CO[p[0]]&&CO[p[0]][p[1]];return R&&R[p[2]-1]||''}
 function trangLop(g){
   var X=L[g];if(!X)return nha();
   var h='',ky='';
@@ -223,13 +223,34 @@ function chay(Q,g,ten,ve,xong){
   }
   buoc();
 }
+/* ---- tải bài của các lớp cần dùng ---- */
+var daTai={};
+function nap(a,xong){
+  var S=[],con,hong=false;
+  a.forEach(function(g){Object.keys(CO[g]||{}).forEach(function(u){var f='bai/l'+g+'-'+u+'.js';if(!daTai[f])S.push(f)})});
+  con=S.length;if(!con)return xong(true);
+  trang('<main class="w" style="padding-top:60px"><p class="mo" role="status">Đang mở bài…</p></main>');
+  S.forEach(function(f){var s=document.createElement('script');
+    s.onload=function(){daTai[f]=1;if(!--con)xong(!hong)};
+    s.onerror=function(){hong=true;s.remove();if(!--con)xong(false)};
+    s.src=f+'?v='+window.PB;document.head.appendChild(s)});
+}
+var luot=0;
 function di(){
   clearInterval(dongHo);
-  var p=location.hash.replace(/^#\/?/,'').split('/');
+  var p=location.hash.replace(/^#\/?/,'').split('/'),n=++luot,a=[];
+  if(p[0]==='so-tay')a=Object.keys(CO);
+  else if(p[0]==='on')canOn().forEach(function(k){var g=k.split('.')[0];if(a.indexOf(g)<0)a.push(g)});
+  else if(p[0]&&p[1])a=[p[0]];
+  nap(a,function(duoc){if(n!==luot)return;
+    if(!duoc){trang(thanh('/','Trang chính')+'<main class="w"><section><p>Chưa tải được bài học. Em kiểm tra mạng rồi bấm nút bên dưới nhé.</p><div><button class="nut" id="lai" type="button">Tải lại</button></div></section></main>');$('#lai').onclick=di;return}
+    mo(p)});
+}
+function mo(p){
   if(!p[0])nha();else if(p[0]==='on')onTap();else if(p[0]==='so-tay')soTay();
   else if(!p[1])trangLop(p[0]);else if(!p[2])trangBai(p[0],p[1]);else if(p[2]==='so-do')soDo(p[0],p[1]);else hoc(p[0],p[1],p[2]);
 }
 window.addEventListener('hashchange',di);
-window.VAN={doc:doc,gon:gon};
+window.VAN={doc:doc,gon:gon,nap:nap};
 di();
 })();

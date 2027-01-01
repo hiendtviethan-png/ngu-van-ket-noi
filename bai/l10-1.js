@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[10]={};
+window.BAI=window.BAI||{};BAI[10]=BAI[10]||{};
 BAI[10][1]=`
 === Tri thức ngữ văn|Câu chuyện, truyện kể, người kể chuyện, thần thoại|25
 

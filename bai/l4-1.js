@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[4]={};
+window.BAI=window.BAI||{};BAI[4]=BAI[4]||{};
 BAI[4][1]=`
 === Đọc bài trong sách|Tám bài đọc về nét riêng của mỗi người|20
 

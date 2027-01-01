@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[9]={};
+window.BAI=window.BAI||{};BAI[9]=BAI[9]||{};
 BAI[9][1]=`
 === Tri thức đọc hiểu|Truyện truyền kì và yếu tố kì ảo|20
 

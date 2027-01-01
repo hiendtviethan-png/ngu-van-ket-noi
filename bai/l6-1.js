@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[6]={};
+window.BAI=window.BAI||{};BAI[6]=BAI[6]||{};
 BAI[6][1]=`
 === Tri thức đọc hiểu|Truyện đồng thoại, cốt truyện, người kể chuyện|20
 

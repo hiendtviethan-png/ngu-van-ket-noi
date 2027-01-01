@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[5]={};
+window.BAI=window.BAI||{};BAI[5]=BAI[5]||{};
 BAI[5][1]=`
 === Đọc bài trong sách|Tám bài đọc về thế giới của tuổi thơ|20
 

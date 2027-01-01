@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[8]={};
+window.BAI=window.BAI||{};BAI[8]=BAI[8]||{};
 BAI[8][1]=`
 === Tri thức đọc hiểu|Truyện lịch sử và cách đọc|20
 

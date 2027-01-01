@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[3]={};
+window.BAI=window.BAI||{};BAI[3]=BAI[3]||{};
 BAI[3][1]=`
 === Đọc bài trong sách|Tám bài đọc về mùa hè và những điều mới lạ|20
 

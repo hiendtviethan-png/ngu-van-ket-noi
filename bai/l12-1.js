@@ -1,4 +1,4 @@
-window.BAI=window.BAI||{};BAI[12]={};
+window.BAI=window.BAI||{};BAI[12]=BAI[12]||{};
 BAI[12][1]=`
 === Tri thức ngữ văn|Tiểu thuyết và tiểu thuyết hiện đại|25
 
